@@ -1,0 +1,131 @@
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #111827;
+  --gold: #d4af37;
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --border-soft: rgba(255,255,255,0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: var(--text-main);
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px 80px;
+}
+
+h2 {
+  text-align: center;
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+/* ===== INPUTS ===== */
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: #020617;
+  color: white;
+  font-size: 14px;
+}
+
+/* ===== RUN BUTTON ===== */
+.run-btn {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  background: linear-gradient(135deg, #d4af37, #b8860b);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.run-btn:hover {
+  background: #fcd34d;
+}
+
+/* ===== MATERIAL DISTRIBUTION ===== */
+.distribution-wrap {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+canvas {
+  max-width: 240px;
+  max-height: 240px;
+}
+
+.qty-list {
+  font-size: 15px;
+  line-height: 1.9;
+  color: white;
+}
+
+.qty-list strong {
+  color: var(--gold);
+}
+
+/* ===== MIX PROPORTIONS ===== */
+.mix-proportion-row {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.mix-proportion-box {
+  text-align: center;
+  min-width: 160px;
+}
+
+.mix-proportion-box h2 {
+  font-size: 38px;
+  margin-bottom: 8px;
+  color: var(--gold);
+}
+
+.mix-proportion-box p {
+  font-size: 15px;
+  color: var(--text-muted);
+}

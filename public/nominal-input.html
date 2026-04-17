@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nominal Mix – Input Data</title>
+  <link rel="stylesheet" href="../css/nominal-input.css">
+</head>
+<body>
+
+<div class="input-container">
+
+  <h1>Nominal Concrete Mix – Input Data</h1>
+  <p class="subtitle">
+    Enter basic parameters for nominal mix design as per IS 456:2000
+  </p>
+
+  <div class="input-card">
+
+    <!-- Grade -->
+    <label>Grade of Concrete</label>
+    <select id="grade">
+      <option value="">-- Select Grade --</option>
+      <option value="M5">M5</option>
+      <option value="M7.5">M7.5</option>
+      <option value="M10">M10</option>
+      <option value="M15">M15</option>
+      <option value="M20">M20</option>
+    </select>
+
+    <!-- Exposure -->
+    <label>Exposure Condition</label>
+    <select id="exposure">
+      <option value="">-- Select Exposure --</option>
+      <option value="Mild">Mild</option>
+      <option value="Moderate">Moderate</option>
+      <option value="Severe">Severe</option>
+      <option value="Very Severe">Very Severe</option>
+      <option value="Extreme">Extreme</option>
+    </select>
+
+    <!-- Aggregate Size -->
+    <label>Maximum Size of Aggregate</label>
+    <select id="aggSize">
+      <option value="">-- Select Aggregate Size --</option>
+      <option value="10">10 mm</option>
+      <option value="20">20 mm</option>
+      <option value="40">40 mm</option>
+    </select>
+
+    <!-- ❌ REMOVED: Method of Placement -->
+
+    <!-- ✅ Shape of Aggregate -->
+    <label>Shape of Aggregate</label>
+    <select id="aggregateShape">
+      <option value="">-- Select Shape --</option>
+      <option value="angular">Angular</option>
+      <option value="subangular">Subangular</option>
+      <option value="rounded">Rounded</option>
+      <option value="flaky">Flaky</option>
+    </select>
+
+    <!-- ✅ Sand Zone -->
+    <label>Sand Zone (as per IS 383)</label>
+    <select id="sandZone">
+      <option value="">-- Select Sand Zone --</option>
+      <option value="1">Zone I (Coarse Sand)</option>
+      <option value="2">Zone II (Medium Sand)</option>
+      <option value="3">Zone III (Fine Sand)</option>
+      <option value="4">Zone IV (Very Fine Sand)</option>
+    </select>
+
+    <!-- ✅ Specific Gravity -->
+    <h3>Specific Gravity</h3>
+
+    <label>Cement</label>
+    <input type="number" id="sgCement" value="3.15" step="0.01">
+
+    <label>Fine Aggregate</label>
+    <input type="number" id="sgFine" value="2.65" step="0.01">
+
+    <label>Coarse Aggregate</label>
+    <input type="number" id="sgCoarse" value="2.70" step="0.01">
+
+    <!-- Button -->
+    <button onclick="startNominalMix()">CALCULATE NOMINAL MIX</button>
+
+  </div>
+
+</div>
+
+<script src="../js/nominal-input.js"></script>
+</body>
+</html>

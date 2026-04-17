@@ -1,0 +1,159 @@
+:root {
+  --bg-dark: #020617;
+  --bg-panel: #0f172a;
+  --gold: #d4af37;
+  --gold-hover: #fcd34d;
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --border-soft: rgba(255,255,255,0.15);
+}
+
+/* BASE */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CONTAINER */
+.input-container {
+  width: 100%;
+  max-width: 720px;
+  padding: 40px 20px;
+}
+
+/* TITLE */
+h1 {
+  text-align: center;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+/* CARD */
+.input-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+
+/* LABELS */
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ===== SELECT DROPDOWN ===== */
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Dropdown options */
+select option {
+  background: var(--bg-dark);
+  color: var(--text-main);
+}
+
+/* Hover + Focus */
+select:hover {
+  border-color: #334155;
+}
+
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+}
+
+/* ===== INPUT (FIXED - MATCH DROPDOWN STYLE) ===== */
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Remove white spinner bg (important fix) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  filter: invert(1);
+}
+
+/* Hover */
+input[type="number"]:hover {
+  border-color: #334155;
+}
+
+/* Focus */
+input[type="number"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+}
+
+/* ===== SECTION HEADING ===== */
+h3 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+/* BUTTON */
+button {
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--gold), #b8860b);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(212,175,55,0.35);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--gold-hover);
+  box-shadow: 0 0 18px var(--gold);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+}

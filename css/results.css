@@ -1,0 +1,35 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+}
+
+.result-container {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 20px;
+}
+
+.pass {
+  color: green;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.fail {
+  color: red;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.reason {
+  color: #f9a825;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+  cursor: pointer;
+}

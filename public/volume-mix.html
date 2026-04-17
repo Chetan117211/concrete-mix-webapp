@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Volumetric Mix & Cost Estimation </title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0b1220;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+h1 {
+  color: #60a5fa;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card, .result-box {
+  background: #111827;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+}
+
+.result-box {
+  width: 360px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  margin-top: 10px;
+  color: #9ca3af;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+  background: #1f2937;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+canvas {
+  max-width: 260px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Volumetric Mix & Cost Estimation</h1>
+
+<div class="container">
+
+<!-- INPUT -->
+<div class="card">
+  <h3>Input Details</h3>
+
+  <label>Concrete Volume (m³)</label>
+  <input type="number" id="volume" placeholder="Enter volume">
+
+  <label>Concrete Grade</label>
+  <select id="grade">
+    <option value="M5">M5</option>
+    <option value="M7.5">M7.5</option>
+    <option value="M10">M10</option>
+    <option value="M15">M15</option>
+    <option value="M20">M20</option>
+  </select>
+
+  <h4>Material Prices</h4>
+
+  <label>Cement Price (₹/bag)</label>
+  <input type="number" id="cementPrice" value="400">
+
+  <label>Fine Aggregate (Sand) Price (₹/ton)</label>
+  <input type="number" id="sandPrice" value="1500">
+
+  <label>Coarse Aggregate Price (₹/ton)</label>
+  <input type="number" id="aggPrice" value="1200">
+
+  <button onclick="run()">Calculate</button>
+</div>
+
+<!-- RESULTS -->
+<div class="result-box" id="results" style="display:none;">
+  <h3>Results</h3>
+  <div id="output"></div>
+  <h3>Total Cost: ₹ <span id="totalCost"></span></h3>
+</div>
+
+<!-- CHARTS -->
+<div>
+  <canvas id="materialChart"></canvas>
+  <canvas id="costChart"></canvas>
+</div>
+
+</div>
+
+<script>
+let materialChart, costChart;
+
+function run() {
+  const volume = parseFloat(document.getElementById("volume").value);
+  const grade = document.getElementById("grade").value;
+
+  if (!volume || volume <= 0) {
+    alert("Enter valid volume");
+    return;
+  }
+
+  const mix = {
+    "M5": [1,5,10],
+    "M7.5":[1,4,8],
+    "M10":[1,3,6],
+    "M15":[1,2,4],
+    "M20":[1,1.5,3]
+  };
+
+  const [c,fa,ca] = mix[grade];
+
+  const dry = volume * 1.54;
+  const total = c + fa + ca;
+
+  const cementVol = dry * c/total;
+  const sandVol = dry * fa/total;
+  const aggVol = dry * ca/total;
+
+  const cementKg = cementVol * 1440;
+  const bags = cementKg / 50;
+  const water = cementKg * 0.5;
+
+  // Convert to tonnes
+  const sandTon = sandVol * 1.6;
+  const aggTon = aggVol * 1.5;
+
+  // Prices (with fallback defaults)
+  const cementPrice = parseFloat(document.getElementById("cementPrice").value) || 400;
+  const sandPrice = parseFloat(document.getElementById("sandPrice").value) || 1500;
+  const aggPrice = parseFloat(document.getElementById("aggPrice").value) || 1200;
+
+  // Cost
+  const cementCost = bags * cementPrice;
+  const sandCost = sandTon * sandPrice;
+  const aggCost = aggTon * aggPrice;
+
+  const totalCost = cementCost + sandCost + aggCost;
+
+  document.getElementById("results").style.display = "block";
+
+  document.getElementById("output").innerHTML = `
+    <strong>Mix Ratio:</strong> ${c}:${fa}:${ca}<br><br>
+
+    Cement: ${cementKg.toFixed(0)} kg (${bags.toFixed(1)} bags)<br>
+    Fine Aggregate: ${sandVol.toFixed(3)} m³ (${sandTon.toFixed(2)} tons)<br>
+    Coarse Aggregate: ${aggVol.toFixed(3)} m³ (${aggTon.toFixed(2)} tons)<br>
+    Water: ${water.toFixed(0)} litres<br><br>
+
+    <strong>Cost Breakdown:</strong><br>
+    Cement: ₹${cementCost.toFixed(0)}<br>
+    Sand: ₹${sandCost.toFixed(0)}<br>
+    Aggregate: ₹${aggCost.toFixed(0)}
+  `;
+
+  document.getElementById("totalCost").innerText = totalCost.toFixed(0);
+
+  if (materialChart) materialChart.destroy();
+  if (costChart) costChart.destroy();
+
+  // Material Chart
+  materialChart = new Chart(document.getElementById("materialChart"), {
+    type: "pie",
+    data: {
+      labels: ["Cement (kg)", "Sand (kg)", "Aggregate (kg)", "Water (L)"],
+      datasets: [{
+        data: [cementKg, sandTon*1000, aggTon*1000, water],
+        backgroundColor: ["#9ca3af","#22c55e","#a16207","#38bdf8"]
+      }]
+    },
+    options: {
+      plugins: {
+        datalabels: {
+          color: "#fff",
+          formatter: v => Math.round(v)
+        },
+        legend: { labels: { color: "#fff" } }
+      }
+    },
+    plugins: [ChartDataLabels]
+  });
+
+  // Cost Chart
+  costChart = new Chart(document.getElementById("costChart"), {
+    type: "pie",
+    data: {
+      labels: ["Cement Cost", "Sand Cost", "Aggregate Cost"],
+      datasets: [{
+        data: [cementCost, sandCost, aggCost],
+        backgroundColor: ["#f87171","#34d399","#60a5fa"]
+      }]
+    },
+    options: {
+      plugins: {
+        datalabels: {
+          color: "#fff",
+          formatter: v => "₹" + Math.round(v)
+        },
+        legend: { labels: { color: "#fff" } }
+      }
+    },
+    plugins: [ChartDataLabels]
+  });
+}
+</script>
+
+</body>
+</html>

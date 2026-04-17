@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nominal Mix | Pro Edition</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- SHARED THEME -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- PAGE SPECIFIC -->
+  <link rel="stylesheet" href="../css/nominal-mix.css">
+</head>
+<body>
+
+<div class="nm-container">
+
+  <!-- LEFT STEP PANEL -->
+  <aside class="nm-steps">
+    <h3>Design Steps</h3>
+    <div class="nm-step" id="s1" onclick="openStep(1)">01 Target Strength</div>
+    <div class="nm-step" id="s2" onclick="openStep(2)">02 Water–Cement Ratio</div>
+    <div class="nm-step" id="s3" onclick="openStep(3)">03 Water Content</div>
+    <div class="nm-step" id="s4" onclick="openStep(4)">04 Cement Content</div>
+    <div class="nm-step" id="s5" onclick="openStep(5)">05 Aggregate Proportion</div>
+    <div class="nm-step" id="s6" onclick="openStep(6)">06 Final Mix</div>
+  </aside>
+
+  <!-- RIGHT CONTENT -->
+  <main class="nm-content">
+
+    <h1>Nominal Concrete Mix Design</h1>
+    <p class="subtitle">
+      Step-by-step calculation as per IS 456:2000 (Virtual Lab Style)
+    </p>
+
+    <!-- STEP DETAILS -->
+    <div class="card step-card">
+      <h2 id="stepTitle">—</h2>
+      <p id="formulaText"></p>
+      <div id="calcResult"></div>
+    </div>
+
+    <!-- TABLE / CODE REF -->
+    <div class="card step-card">
+      <h3 id="tableTitle">—</h3>
+      <div id="tableContent"></div>
+    </div>
+
+<!-- FINAL -->
+<div id="finalCard" style="display:none; text-align:center; margin-top:20px;">
+  <button class="run-btn" onclick="runSimulation()">
+    Run Simulation
+  </button>
+</div>
+
+<!-- JS -->
+<script src="../js/nominal-mix.js"></script>
+</body>
+</html>

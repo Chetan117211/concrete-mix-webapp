@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Design Mix – IS 10262</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+<button class="run-btn" onclick="goHome()">⬅ Home</button>
+
+<h2>Design Mix – IS 10262:2019</h2>
+
+<!-- CONCRETE DETAILS -->
+<div class="card">
+  <h3>Concrete & Strength</h3>
+
+  <label>Grade of Concrete</label>
+  <select id="grade">
+    <option>M25</option><option>M30</option><option>M35</option>
+    <option>M40</option><option>M45</option><option>M50</option>
+    <option>M55</option><option>M60</option>
+  </select>
+
+  <label>Cement Type</label>
+  <select id="cementType">
+    <option>OPC 33</option>
+    <option>OPC 43</option>
+    <option selected>OPC 53</option>
+  </select>
+
+  <label>
+    <input type="checkbox" id="manualSD"> Manual Standard Deviation
+  </label>
+
+  <label>Standard Deviation (MPa)</label>
+  <input type="number" id="sdValue" disabled>
+</div>
+
+<!-- EXPOSURE -->
+<div class="card">
+  <h3>Exposure Condition</h3>
+  <select id="exposure">
+    <option>Mild</option>
+    <option>Moderate</option>
+    <option>Severe</option>
+    <option>Very Severe</option>
+    <option>Extreme</option>
+  </select>
+</div>
+
+<!-- WORKABILITY -->
+<div class="card">
+  <h3>Workability & Placement</h3>
+
+  <label>Workability</label>
+  <select id="workability" onchange="updateSlumpRange()">
+    <option>Low</option>
+    <option selected>Medium</option>
+    <option>High</option>
+  </select>
+
+  <small id="slumpRangeText">(Slump Range: 50–75 mm)</small>
+
+  <label>Placement Method</label>
+  <select id="placement">
+    <option>By Hand</option>
+    <option>Pump</option>
+  </select>
+</div>
+
+<!-- AGGREGATES -->
+<div class="card">
+  <h3>Aggregate Properties</h3>
+
+  <label>Aggregate Shape</label>
+  <select id="shape">
+    <option>Angular</option>
+    <option>Sub-angular</option>
+    <option>Rounded Gravel</option>
+  </select>
+
+  <label>Fine Aggregate Zone</label>
+  <select id="faZone">
+    <option>Zone I</option>
+    <option>Zone II</option>
+    <option>Zone III</option>
+    <option>Zone IV</option>
+  </select>
+
+  <label>Max Size of Coarse Aggregate (mm)</label>
+  <select id="caSize">
+    <option>10</option>
+    <option selected>20</option>
+    <option>40</option>
+  </select>
+</div>
+
+<!-- ADVANCED PANEL -->
+<div class="card">
+  <h3 onclick="toggleAdvanced()" style="cursor:pointer;">⚙ Advanced Inputs ▼</h3>
+
+  <div id="advancedPanel" style="display:none;">
+
+    <label>Specific Gravity (FA)</label>
+    <input type="number" id="sgFA" value="2.65">
+
+    <label>Specific Gravity (CA)</label>
+    <input type="number" id="sgCA" value="2.7">
+
+    <label>Water Absorption FA (%)</label>
+    <input type="number" id="absFA" value="0">
+
+    <label>Water Absorption CA (%)</label>
+    <input type="number" id="absCA" value="0">
+
+    <label>Moisture Content FA (%)</label>
+    <input type="number" id="moistFA" value="0">
+
+    <label>Moisture Content CA (%)</label>
+    <input type="number" id="moistCA" value="0">
+
+    <label>Admixture Type</label>
+    <select id="admixType">
+      <option>None</option>
+      <option>Superplasticizer</option>
+    </select>
+
+    <label>Dosage (%)</label>
+    <input type="number" id="admixDosage" value="0">
+
+  </div>
+</div>
+
+<button class="run-btn" onclick="runDesignMix()">RUN DESIGN MIX</button>
+
+<div id="results" class="result-box" style="display:none;">
+  <h3>Design Mix Results (per m³)</h3>
+
+  <label>Target Mean Strength</label>
+  <input id="targetStrength" readonly>
+
+  <label>Water</label>
+  <input id="water" readonly>
+
+  <label>Cement</label>
+  <input id="cement" readonly>
+
+  <label>Fine Aggregate</label>
+  <input id="fa" readonly>
+
+  <label>Coarse Aggregate</label>
+  <input id="ca" readonly>
+
+  <h3>Detailed Calculations</h3>
+  <div id="calcSteps"></div>
+
+  <!-- 🔥 THIS BUTTON FIX -->
+<label style="display:block; margin:10px 0;">
+ <label style="display:block; margin:5px 0; font-size:11px; color:#aaa;">
+  <input type="checkbox" id="reviewMode"> Validate
+</label>
+  <button class="run-btn" onclick="goToTests()" style="margin-top:15px;">
+    RUN TESTS
+  </button>
+</div>
+
+<script src="../js/design.js"></script>
+
+<script>
+function goHome() {
+  window.location.href = "index.html";
+}
+
+function toggleAdvanced() {
+  var panel = document.getElementById("advancedPanel");
+  panel.style.display = panel.style.display === "none" ? "block" : "none";
+}
+
+function updateSlumpRange() {
+  var w = document.getElementById("workability").value;
+
+  if (w === "Low")
+    document.getElementById("slumpRangeText").innerText = "(Slump Range: 25–50 mm)";
+  else if (w === "Medium")
+    document.getElementById("slumpRangeText").innerText = "(Slump Range: 50–75 mm)";
+  else
+    document.getElementById("slumpRangeText").innerText = "(Slump Range: 75–100 mm)";
+}
+
+window.onload = updateSlumpRange;
+</script>
+
+</body>
+</html>

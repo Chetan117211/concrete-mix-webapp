@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Design Mix Test Simulation</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+<h2>Design Mix Test Simulation</h2>
+
+<label>Select Curing Days</label>
+<select id="curingDays">
+  <option value="7">7 Days</option>
+  <option value="14">14 Days</option>
+  <option value="21">21 Days</option>
+  <option value="28" selected>28 Days</option>
+</select>
+
+<button class="run-btn" onclick="runTests()">RUN TESTS</button>
+
+<div id="anim" style="display:none;">Running Simulation...</div>
+
+<div id="testResults" style="display:none;">
+
+  <h3>Slump Test</h3>
+
+  <label>Observed Slump</label>
+  <input id="slumpRes" readonly>
+
+  <label>Workability</label>
+  <input id="workabilityRes" readonly>
+
+  <p id="warningMsg" style="color:orange;"></p>
+
+  <hr>
+
+  <h3>Compressive Strength Test (CTM)</h3>
+
+  <label>Measured Strength</label>
+  <input id="strengthRes" readonly>
+
+
+  <label>Status</label>
+  <input id="statusRes" readonly>
+  <p id="reason"></p>
+
+  <button class="run-btn" onclick="generatePDF()">DOWNLOAD REPORT</button>
+
+</div>
+
+</div>
+
+<script src="../js/test.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>

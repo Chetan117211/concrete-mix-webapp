@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f7fb;
+}
+
+.result-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.result-card {
+  background: white;
+  padding: 45px;
+  border-radius: 14px;
+  width: 420px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 25px;
+}
+
+.result-row {
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.pass {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.reason {
+  margin-top: 20px;
+  color: #f9a825;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
